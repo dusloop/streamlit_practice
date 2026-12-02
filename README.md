@@ -21,7 +21,7 @@ Windows PowerShell에서는 가상환경을 `.venv\\Scripts\\Activate.ps1`로 �
 
 **Streamlit Community Cloud:** 이 저장소를 연결하고 브랜치 `main`, 진입점 `app.py`, Python 3.12를 선택합니다.
 
-**GitHub Pages:** 저장소 Settings → Pages → Source를 GitHub Actions로 선택합니다. 포함된 워크플로가 `main` 변경 시 `scripts/build_web.py`로 정적 배포본을 만들고 게시합니다. Pages에서는 Python 서버 대신 [Stlite](https://github.com/whitphx/stlite)가 같은 Streamlit 소스를 브라우저에서 실행합니다. 최초 방문 시 Python 런타임과 패키지를 다운로드하므로 시간이 걸릴 수 있습니다. 인터넷과 JavaScript가 필요합니다.
+**GitHub Pages:** Settings → Pages에서 Deploy from a branch, `main`, `/ (root)`를 선택합니다. `python scripts/build_web.py`는 루트와 `dist/`에 동일한 웹 실행본을 생성합니다. 앱 소스 수정 후 이 명령을 실행하고 생성 파일도 함께 커밋하면 자동 배포됩니다. Pages에서는 [Stlite](https://github.com/whitphx/stlite)가 같은 Streamlit 코드를 브라우저에서 실행합니다. 최초 방문에는 Python 런타임과 패키지 다운로드 시간이 필요합니다. 포함된 수동 Actions 워크플로는 추후 Source를 GitHub Actions로 전환했을 때 사용할 수 있습니다.
 
 **Sites:** `.openai/hosting.json`은 별도로 만든 Sites 배포의 식별자입니다. GitHub 저장소의 생성이나 배포 완료를 의미하지 않습니다.
 

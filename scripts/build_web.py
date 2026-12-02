@@ -36,3 +36,8 @@ try{
 }catch(error){observer.disconnect();loading.hidden=false;document.querySelector('#message').hidden=true;document.querySelector('#error').hidden=false;document.querySelector('#retry').hidden=false;console.error(error);}
 ''',encoding='utf-8')
 print('Built dist with app.py and models.py; source content preserved.')
+
+# Also support GitHub Pages: main branch, repository root.
+for name in ("index.html", "boot.js", "app-config.json"):
+    (root/name).write_bytes((dist/name).read_bytes())
+(root/".nojekyll").touch()
