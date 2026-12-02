@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from models import energy_estimate, impulse_estimate, weighted_design_score, sha256_text
+from models import energy_estimate, impulse_estimate, weighted_design_score
 
 
 class EnergyTests(unittest.TestCase):
@@ -70,12 +70,6 @@ class DesignTests(unittest.TestCase):
             with self.subTest(ratings=ratings, weights=weights), self.assertRaises(ValueError):
                 weighted_design_score(ratings, weights)
 
-
-class HashTests(unittest.TestCase):
-    def test_known_digest_and_changed_message(self):
-        self.assertEqual(sha256_text("abc"), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
-        self.assertNotEqual(sha256_text("걸음 100"), sha256_text("걸음 101"))
-        self.assertEqual(sha256_text("걸음 100"), sha256_text("걸음 100"))
 
 
 if __name__ == "__main__":

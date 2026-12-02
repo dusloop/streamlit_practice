@@ -1,6 +1,5 @@
 """Transparent teaching models; outputs are assumptions, not project measurements."""
 
-import hashlib
 import math
 from collections.abc import Mapping
 
@@ -90,9 +89,3 @@ def weighted_design_score(ratings: Mapping, weights: Mapping):
     normalized = {k: value / scale for k, value in ws.items()}
     return math.fsum(rs[k] * normalized[k] for k in rs) / math.fsum(normalized.values())
 
-
-def sha256_text(text):
-    """Hash UTF-8 text. A digest is not encryption or sender authentication."""
-    if not isinstance(text, str):
-        raise ValueError("문자열을 입력하세요.")
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()

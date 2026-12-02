@@ -8,7 +8,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from models import energy_estimate, impulse_estimate, weighted_design_score, sha256_text
+from models import energy_estimate, impulse_estimate, weighted_design_score
 
 st.set_page_config(page_title="걸음의 에너지 | 우로보로스", page_icon="⚡", layout="wide")
 st.markdown("""<style>
@@ -37,7 +37,7 @@ div[data-testid=stRadio] label{padding:.35rem .8rem;border-radius:9px}
 </style>""", unsafe_allow_html=True)
 
 st.markdown('<div class="eyebrow">OUROBOROS / BIG IDEA</div>', unsafe_allow_html=True)
-section = st.radio("탐색", ["탐구", "실험", "설계", "원리", "보안", "성찰"], horizontal=True, label_visibility="collapsed", key="section")
+section = st.radio("탐색", ["탐구", "실험", "설계", "원리", "후기"], horizontal=True, label_visibility="collapsed", key="section")
 
 def chart_style(fig, height=330):
     fig.update_layout(height=height, margin=dict(l=12,r=12,t=30,b=24),
@@ -75,7 +75,7 @@ if section == "탐구":
     st.markdown('''<div class="timeline"><article><h3>발견</h3><p>일상적인 걸음에서 회수할 수 있는 에너지 찾기</p></article>
     <article><h3>구상</h3><p>공기 흐름, 터빈, 발전기의 연결 설계</p></article>
     <article><h3>검토</h3><p>계산의 대상과 가정, 신발 형태의 선택</p></article>
-    <article><h3>확장</h3><p>백팩과 웨어러블 보안으로 이어진 질문</p></article></div>''',unsafe_allow_html=True)
+    <article><h3>확장</h3><p>보행 발전 백팩으로 이어진 질문</p></article></div>''',unsafe_allow_html=True)
     st.caption("제공된 빅아이디어 활동 소감문을 바탕으로 재구성한 인터랙티브 보고서입니다.")
 
 elif section == "실험":
@@ -166,41 +166,22 @@ elif section == "원리":
     with st.expander("다음 검증"):
         st.write("압력과 유량, 회전 속도, 부하 전압과 전류를 같은 시간축에서 측정하고 각 단계의 손실을 분석해야 합니다. 원문이 소개한 보행 백팩 연구는 확장 아이디어이며, 신발의 발전 성능을 입증하는 데이터가 아닙니다.")
 
-elif section == "보안":
-    st.title("에너지를 연결할 때, 데이터도 보호하기")
-    st.write("신발이 웨어러블 기기가 된다면 걸음 수와 발전량을 다룰 수 있습니다. 정보보안 진로와 연결해, 무엇을 수집하고 누구에게 허용할지부터 생각해 봅니다.")
-    scenario=st.selectbox("상황",["데이터 전송","의심스러운 연결","감염 의심"])
-    responses={
-        "데이터 전송":("기밀성과 인증","검증된 암호화 통신으로 전송 내용을 보호하고, 연결 상대의 신원을 확인합니다. 필요한 정보만 수집하고 기기별 권한을 제한합니다."),
-        "의심스러운 연결":("탐지와 접근 제한","예상하지 못한 접속이나 전송 패턴을 확인하고 권한을 제한합니다. 격리는 연결 범위를 제한하는 조치이며, 프로그램을 격리 환경에서 실행하는 샌드박싱과 구분됩니다."),
-        "감염 의심":("연결 차단과 복구","의심 기기의 통신을 제한하고, 검증된 업데이트와 키 교체 등 복구 절차를 적용합니다. 연결을 끊는 것만으로 감염 자체가 제거되는 것은 아닙니다.")}
-    heading,body=responses[scenario];st.subheader(heading);insight(body)
-    st.divider();st.subheader("한 글자를 바꾸면 해시는?")
-    a,b=st.columns(2)
-    with a:original=st.text_input("원본",value="steps=6000;energy=600J")
-    with b:changed=st.text_input("비교",value="steps=6001;energy=600J")
-    with a:st.code(sha256_text(original),language=None)
-    with b:st.code(sha256_text(changed),language=None)
-    if original==changed:st.success("두 입력이 같아 해시도 같습니다.")
-    else:st.info("입력이 달라 해시도 달라집니다. 해시는 내용을 숨기거나 원문으로 복호화하는 암호화가 아닙니다.")
-    st.caption("일반 해시만으로는 공격자의 위조를 막을 수 없습니다. 신뢰할 기준값, 인증된 통신, MAC 또는 전자서명 등 맥락에 맞는 수단이 필요합니다. 블록체인은 필수 조건이 아닙니다.")
-    st.markdown("**설계 원칙**\n\n최소 수집 · 최소 권한 · 인증된 통신 · 검증된 업데이트 · 복구 가능성")
-    st.caption("이 화면은 방어 개념을 설명하는 체험이며, 실제 기기의 보안 진단이나 악성코드 탐지 기능은 아닙니다.")
 
 else:
-    st.title("만드는 과정에서 배운 것")
-    st.markdown('<div class="quote">공식을 알고 있다는 것과,<br>그 공식을 설명할 수 있다는 것은 달랐다.</div>',unsafe_allow_html=True)
-    st.caption("소감문의 핵심 내용을 재구성한 문장입니다.")
-    topic=st.selectbox("주제",["이해","협업","계획","확장"])
-    reflections={
-        "이해":("설명할 수 있는 수준까지","발표에서 충격량의 대상과 질량·무게의 차이를 충분히 설명하지 못한 경험을 돌아보았다. 계산 결과뿐 아니라 사용한 가정과 물리량의 의미를 검증하는 습관이 필요하다고 느꼈다."),
-        "협업":("혼자 잘하는 것에서 함께 완성하는 것으로","초기에는 계획서 작성을 많이 맡았지만, 이후에는 보고서의 부분별 역할을 나누고 검토와 피드백을 진행하였다. 조장의 역할을 직접 일을 많이 하는 것뿐 아니라 팀원의 역량을 끌어내는 일로 이해하게 되었다."),
-        "계획":("회의에도 설계가 필요하다","공지 전달이 늦거나 회의의 논제가 뚜렷하지 않았던 점을 성찰하였다. 회의의 필요성, 결정할 문제, 역할과 일정을 미리 정하는 것이 다음 활동의 개선 과제가 되었다."),
-        "확장":("신발 밖으로 이어진 질문","보행 에너지 수확을 백팩에 적용한 문헌을 접하며 장치를 배치하는 위치 자체도 설계 변수임을 알게 되었다. 이후 웨어러블 IoT의 데이터 보호와 기기 격리 문제로 관심을 확장하였다.")}
-    title,body=reflections[topic];st.subheader(title);st.write(body)
+    from content import REVIEW
+    st.title("빅아이디어 활동 후기")
+    st.write("정연준의 활동 소감문")
+    st.caption("보내준 한글 소감문에서 탐구와 협업 경험을 골라, 원문의 1인칭 문체를 살려 정리했습니다.")
+    topic=st.selectbox("주제",["전체"]+[item["topic"] for item in REVIEW])
+    for item in REVIEW:
+        if topic == "전체" or topic == item["topic"]:
+            st.subheader(item["title"])
+            for paragraph in item["paragraphs"]:
+                st.write(paragraph)
+    st.divider()
     st.subheader("다음 탐구 체크리스트")
     saved=st.session_state.setdefault("saved_reflection",{})
-    checks=[st.checkbox(t,key=f"check_{i}",value=saved.get(f"check_{i}",False),on_change=keep_reflection,args=(f"check_{i}",)) for i,t in enumerate(["계산 대상과 단위를 명확히 정했는가?","측정값과 가정값을 구분했는가?","발전량과 착용 부담을 함께 비교했는가?","팀의 역할과 일정이 공유되어 있는가?","수집 데이터와 접근 권한을 최소화했는가?"])]
+    checks=[st.checkbox(t,key=f"check_{i}",value=saved.get(f"check_{i}",False),on_change=keep_reflection,args=(f"check_{i}",)) for i,t in enumerate(["계산 대상과 단위를 명확히 정했는가?","측정값과 가정값을 구분했는가?","발전량과 착용 부담을 함께 비교했는가?","팀의 역할과 일정이 공유되어 있는가?","도구와 연구 방식이 탐구 목적에 적합한가?"])]
     st.progress(sum(checks)/len(checks),text=f"{sum(checks)} / {len(checks)} 확인")
     note=st.text_area("나의 다음 질문",placeholder="다음 실험에서 확인하고 싶은 것은 무엇인가요?",key="reflection_note",value=saved.get("reflection_note",""),on_change=keep_reflection,args=("reflection_note",))
     st.download_button("저장",json.dumps({"topic":topic,"checks":checks,"note":note},ensure_ascii=False,indent=2),"reflection.json","application/json")
@@ -210,5 +191,5 @@ st.divider()
 st.caption("OUROBOROS · 에너지 하베스팅 신발 탐구 | 제공된 활동 소감문 기반")
 with st.expander("자료"):
     st.markdown("기초 자료: 사용자가 제공한 빅아이디어 활동 소감문. 원본 문서와 학번은 이 앱에 포함하지 않았습니다.")
-    st.write("탐구 경험은 소감문을 바탕으로 요약하였습니다. 계산기, 비교 점수, 보안 체험은 이해를 돕기 위해 추가한 교육용 요소입니다. 원문의 문헌 수치를 이 프로젝트의 실험 결과로 사용하지 않았습니다.")
-    st.markdown("개념 정리: 충격량과 에너지의 구분, 해시와 암호화의 구분, 네트워크 격리와 샌드박싱의 구분을 반영하였습니다.")
+    st.write("탐구 경험은 소감문을 바탕으로 요약하였습니다. 계산기와 비교 점수은 이해를 돕기 위해 추가한 교육용 요소입니다. 원문의 문헌 수치를 이 프로젝트의 실험 결과로 사용하지 않았습니다.")
+    st.markdown("개념 정리: 질량과 무게, 속력과 속도, 충격량과 에너지의 구분을 반영하였습니다.")

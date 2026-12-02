@@ -18,7 +18,7 @@ class AppFlows(unittest.TestCase):
 
     def test_each_section_renders_without_exceptions(self):
         app = AppTest.from_file(APP, default_timeout=20).run()
-        for section in ["탐구", "실험", "설계", "원리", "보안", "성찰"]:
+        for section in ["탐구", "실험", "설계", "원리", "후기"]:
             with self.subTest(section=section):
                 app.radio(key="section").set_value(section).run()
                 self.assertEqual(len(app.exception), 0)
@@ -48,35 +48,22 @@ class AppFlows(unittest.TestCase):
         self.assertEqual(len(app.exception), 0)
         self.assertEqual(len(app.metric), 2)
 
-    def test_hash_matching_and_changed_message(self):
-        app = self.open_section("보안")
-        original = app.text_input[0].value
-        app.text_input[1].set_value(original).run()
-        self.assertEqual(len(app.exception), 0)
-        self.assertEqual(app.code[0].value, app.code[1].value)
-        self.assertTrue(any("입력이 같아" in s.value for s in app.success))
-        app.text_input[1].set_value(original + "x").run()
-        self.assertNotEqual(app.code[0].value, app.code[1].value)
-        self.assertTrue(any("암호화가 아닙니다" in i.value for i in app.info))
-
-    def test_all_security_scenarios_and_reflections(self):
-        app = self.open_section("보안")
-        for scenario in ["데이터 전송", "의심스러운 연결", "감염 의심"]:
-            app.selectbox[0].set_value(scenario).run()
-            self.assertEqual(len(app.exception), 0)
-        app.radio(key="section").set_value("성찰").run()
-        for reflection in ["이해", "협업", "계획", "확장"]:
-            app.selectbox[0].set_value(reflection).run()
-            self.assertEqual(len(app.exception), 0)
-        app.checkbox[0].check().run()
-        self.assertTrue(app.checkbox[0].value)
+    def test_review_contains_source_experiences(self):
+        app=self.open_section("후기")
+        self.assertIn("전체",app.selectbox[0].options)
+        text=" ".join(m.value for m in app.markdown)
+        for phrase in ["밤 10시", "조원", "SWOT", "회의", "백팩"]:
+            self.assertIn(phrase,text)
+        for topic in ["배움","역할","협업","설계","반성","확장"]:
+            app.selectbox[0].set_value(topic).run()
+            self.assertEqual(len(app.exception),0)
 
     def test_reflection_survives_navigation(self):
-        app=self.open_section("성찰")
+        app=self.open_section("후기")
         app.checkbox[0].check().run()
         app.text_area(key="reflection_note").set_value("압력과 유량을 함께 측정하기").run()
         app.radio(key="section").set_value("탐구").run()
-        app.radio(key="section").set_value("성찰").run()
+        app.radio(key="section").set_value("후기").run()
         self.assertEqual(len(app.exception),0)
         self.assertTrue(app.checkbox[0].value)
         self.assertEqual(app.text_area(key="reflection_note").value,"압력과 유량을 함께 측정하기")

@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parents[1]
 dist=root/'dist'
 dist.mkdir(exist_ok=True)
 payload={"entrypoint":"app.py","requirements":["plotly==6.3.0"],
-         "files":{name:(root/name).read_text() for name in ['app.py','models.py']},
+         "files":{name:(root/name).read_text() for name in ['app.py','models.py','content.py']},
          "streamlitConfig":{"theme.base":"light","theme.primaryColor":"#087F72",
                             "theme.backgroundColor":"#FAFCFC","theme.secondaryBackgroundColor":"#EDF4F3",
                             "theme.textColor":"#172D35","client.toolbarMode":"viewer",
